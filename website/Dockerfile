@@ -12,7 +12,7 @@ COPY api /repo/api
 COPY website/ ./
 RUN yarn build
 
-FROM nginx:1.30.6-alpine
+FROM nginx:1.30.8-alpine
 COPY website/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/website/src/.vitepress/dist /usr/share/nginx/html
 EXPOSE 80
